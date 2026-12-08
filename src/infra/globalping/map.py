@@ -1,6 +1,5 @@
 """map info ato a domain obj"""
 
-from datetime import datetime
 from src.domain.log import Log
 
 
@@ -11,5 +10,5 @@ def log_map(data) -> Log:
         method=data["method"],
         latency=data["latency"],
         location=data["location"],
-        timestamp=datetime.now(),
+        timestamp=data["created_at"],
     )

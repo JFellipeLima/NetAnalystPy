@@ -7,7 +7,7 @@ from datetime import datetime
 @dataclass(frozen=True)
 class Log:
     """Log entity for the application."""
-    id : int
+    id: int
     method: str
     latency: float
     location: str

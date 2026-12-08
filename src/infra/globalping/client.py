@@ -73,7 +73,8 @@ class GlobalPingClient():
             log = {
                     "method": data["type"],
                     "latency": result["result"]["timings"]["total"],
-                    "location": f'{result["probe"]["city"]}, {result["probe"]["country"]}'
+                    "location": f'{result["probe"]["city"]}, {result["probe"]["country"]}',
+                    "created_at": data["createdAt"]
                     }
             logs.append(log)
 

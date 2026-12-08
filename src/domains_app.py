@@ -1,14 +1,14 @@
 """Application logic for the application."""
 
 from src.domain.domain import Domain, Stats
-from src.port.log_port import LogPort
+from src.port.measurement_port import MeasurementPort
 from src.port.domain_port import DomainPort
 
 class DomainApp:
     """Application logic for the application."""
 
-    def __init__(self, log_port: LogPort, domain_port: DomainPort):
-        self.log_port = log_port
+    def __init__(self, measurement_port: MeasurementPort, domain_port: DomainPort):
+        self.measurement_port = measurement_port
         self.domain_port = domain_port
 
     def url(self, domain_id: int) -> str:
@@ -18,7 +18,7 @@ class DomainApp:
 
     def calculate_domain_stats(self, domain_id: int) -> Domain:
         """Get domain by id."""
-        logs = self.log_port.get_logs(domain_id)
+        logs = self.measurement_port.get_logs(domain_id)
         latencies = [log.latency for log in logs]
         stats = Stats()
 

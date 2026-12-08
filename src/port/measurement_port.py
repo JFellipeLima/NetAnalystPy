@@ -4,9 +4,9 @@ from typing import Protocol
 from src.domain.log import Log
 
 
-class LogPort(Protocol):
+class MeasurementPort(Protocol):
     """Log port for the application."""
 
-    def get_logs(self, domain: int) -> list[Log]:
+    def measure_domain(self, domain: str, country: str) -> list[Log]:
         """Get logs for the given domain."""
-        raise NotImplementedError
+        ...

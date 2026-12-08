@@ -19,7 +19,7 @@ class GlobalPingClient():
         self.session.headers["Authorization"] = f"Bearer {TOKEN}"
 
     def create_measurement(self, domain: str, country: str) -> str:
-        """Create a ping measurement for the given URL."""
+        """Create a measurement for the given URL."""
         body = {
             "type": "http",
             "target": domain ,
@@ -46,7 +46,7 @@ class GlobalPingClient():
         )
 
     def fetch_results(self, measurement_id: str) -> list:
-        """get log"""
+        """fetch and return logs"""
         response = self._get_measurement(measurement_id)
         response.raise_for_status()
         data = response.json()
@@ -73,7 +73,7 @@ class GlobalPingClient():
             log = {
                     "method": data["type"],
                     "latency": result["result"]["timings"]["total"],
-                    "country": f'{result["probe"]["city"]}, {result["probe"]["country"]}'
+                    "location": f'{result["probe"]["city"]}, {result["probe"]["country"]}'
                     }
             logs.append(log)
 

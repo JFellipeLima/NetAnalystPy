@@ -1,0 +1,13 @@
+"""map info ato a domain obj"""
+
+from src.domain.log import Log
+
+
+def log_map(data) -> Log:
+    """Create Log domain obj"""
+    return Log(
+        id=0,
+        method=data["method"],
+        latency=data["latency"],
+        timestamp=0,
+    )

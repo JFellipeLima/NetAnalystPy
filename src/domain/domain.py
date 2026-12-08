@@ -43,11 +43,3 @@ class Domain:
     logs: list[Log]
     created_at: datetime = field(default_factory=datetime.now)
     updated_at: datetime = field(default_factory=datetime.now)
-
-    @property
-    def latencies(self) -> list[float]:
-        """Return the latencies for the domain."""
-        latencies = []
-        for log in self.logs:
-            latencies.append(log.latency)
-        return latencies

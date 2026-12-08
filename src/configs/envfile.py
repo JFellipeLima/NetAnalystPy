@@ -1,16 +1,17 @@
-"""ENV variables load"""
+"""ENV variables load."""
+
 from os import getenv
-import dotenv
+from dotenv import load_dotenv
 
+load_dotenv()
 
-dotenv.load_dotenv()
-
-keys = dotenv.dotenv_values()
 variables = ["GP_TOKEN", "BASE_URL"]
 
-for i in variables:
-    if i not in keys:
-        raise KeyError
+for variable in variables:
+    if not getenv(variable):
+        raise EnvironmentError(
+            f"Missing environment variable: {variable}"
+        )
 
 BASE_URL = getenv("BASE_URL")
 TOKEN = getenv("GP_TOKEN")

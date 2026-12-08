@@ -10,4 +10,5 @@ class Log:
     id : int
     method: str
     latency: float
+    location: str
     timestamp: datetime = field(default_factory=datetime.now)

@@ -1,8 +1,9 @@
 """Client for Globalping API."""
 
+import time
 import requests
 from src.configs.envfile import  BASE_URL, TOKEN
-from src.infra.globalping.map import log_map
+
 
 class GlobalPingClient():
     """Client for interacting with the Globalping API."""
@@ -17,14 +18,13 @@ class GlobalPingClient():
 
         self.session.headers["Authorization"] = f"Bearer {TOKEN}"
 
-    def _create_session(self, domain: str) -> str:
+    def create_measurement(self, domain: str, country: str) -> str:
         """Create a ping measurement for the given URL."""
         body = {
             "type": "http",
             "target": domain ,
             "locations": [
-                {"country": "BR"},
-                {"country": "PL"},
+                {"country": country},
             ]
         }
 
@@ -38,22 +38,43 @@ class GlobalPingClient():
         data = response.json()
         return data["id"]
 
-    def get_logs(self, domain: str) -> list:
+    def _get_measurement(self, measurement_id: str) -> requests.Response:
         """Get the measurement results for the given measurement ID."""
-        domain_id = self._create_session(domain)
-        response = self.session.get(
-            f"{BASE_URL}/measurements/{domain_id}",
+        return self.session.get(
+            f"{BASE_URL}/measurements/{measurement_id}",
             timeout=30,
         )
 
+    def fetch_results(self, measurement_id: str) -> list:
+        """get log"""
+        response = self._get_measurement(measurement_id)
         response.raise_for_status()
         data = response.json()
+        c=0
+
+        while data["status"] == "in-progress" and c < 10:
+            c+=1
+
+            time.sleep(1)
+            response = self._get_measurement(measurement_id)
+            response.raise_for_status()
+            data = response.json()
+
+        if data["status"] == "failed":
+            raise RuntimeError("Globalping measurement failed")
+
+        if data["status"] != "finished":
+            raise TimeoutError("Measurement did not finish in time")
+
+        results = data["results"]
+
         logs = []
-        for i in data["results"]:
+        for result in results:
             log = {
                     "method": data["type"],
-                    "latency": i["result"]["timings"]["total"]
+                    "latency": result["result"]["timings"]["total"],
+                    "country": f'{result["probe"]["city"]}, {result["probe"]["country"]}'
                     }
-            logs.append(log_map(log))
+            logs.append(log)
 
         return logs
